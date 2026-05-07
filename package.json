@@ -1,5 +1,5 @@
 {
-  "name": "ai-test-project-trae",
+  "name": "ai-test-project-cursor",
   "version": "1.0.0",
   "description": "基于AI专家库的软件测试工作平台，覆盖测试全生命周期。",
   "main": "index.js",
@@ -7,7 +7,15 @@
     "doc": "docs"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "workflow:check": "powershell -ExecutionPolicy Bypass -File ./scripts/validate-structure.ps1 && powershell -ExecutionPolicy Bypass -File ./scripts/validate-policy.ps1",
+    "prompt:optimize": "powershell -ExecutionPolicy Bypass -File ./scripts/prompt-optimize.ps1",
+    "workflow:run": "powershell -ExecutionPolicy Bypass -File ./scripts/run-workflow.ps1",
+    "workflow:analyze": "powershell -ExecutionPolicy Bypass -File ./scripts/run-workflow.ps1 -Step analyze",
+    "workflow:testcase": "powershell -ExecutionPolicy Bypass -File ./scripts/run-workflow.ps1 -Step testcase",
+    "workflow:execute": "powershell -ExecutionPolicy Bypass -File ./scripts/run-workflow.ps1 -Step execute",
+    "workflow:report": "powershell -ExecutionPolicy Bypass -File ./scripts/run-workflow.ps1 -Step report",
+    "agents:sync": "powershell -ExecutionPolicy Bypass -File ./scripts/sync-agent-table.ps1",
+    "test": "npm run workflow:check"
   },
   "keywords": [],
   "author": "",

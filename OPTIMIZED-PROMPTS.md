@@ -3,7 +3,7 @@
 ## 📋 项目概述
 
 AI测试项目是基于AI专家库的软件测试工作平台，覆盖测试全生命周期。
-- **项目路径**: `d:\AIproject\ai-test-project-trae\`
+- **项目路径**: `d:\ai-test-project\`
 - **测试环境**: 预发布环境(pre)
 - **测试工具**: Playwright CLI + Chrome DevTools MCP
 
@@ -14,8 +14,7 @@ AI测试项目是基于AI专家库的软件测试工作平台，覆盖测试全�
 ```
 需求分析 → 测试用例生成(Xmind) → 测试执行(Playwright CLI) → 测试报告生成(HTML)
     ↓              ↓                      ↓                      ↓
-project-    technical-writer        playwright-cli       allure-report-generator
-manager     +xmind-generator       +api-tester         +test-results-analyzer
+prompt-engineer  project-manager+agents-orchestrator  playwright-cli+api-tester  self-improving-agent
 ```
 
 ---
@@ -34,10 +33,10 @@ manager     +xmind-generator       +api-tester         +test-results-analyzer
 5. 测试密码: {密码}
 
 执行流程：
-1. 使用 test-project-manager 分析需求并创建测试任务清单
-2. 使用 xmind-generator 生成Xmind格式测试用例
+1. 使用 prompt-engineer 优化提示词输入
+2. 使用 project-manager + agents-orchestrator 协同拆解并编排任务
 3. 使用 playwright-cli 执行UI自动化测试
-4. 使用 allure-report-generator 生成HTML格式测试报告
+4. 使用 test-results-analyzer 生成 Markdown 和 HTML 测试报告
 5. 每个步骤完成后必须汇报进度和结果
 
 输出要求：
@@ -60,7 +59,7 @@ manager     +xmind-generator       +api-tester         +test-results-analyzer
 4. 每个关键操作后截图保存
 5. 记录测试结果和发现的问题
 
-截图保存路径: d:\AIproject\ai-test-project-trae\reports\
+截图保存路径: d:\ai-test-project\reports\
 截图命名规范: {模块名}-{功能点}-{序号}.png
 ```
 
@@ -85,7 +84,7 @@ manager     +xmind-generator       +api-tester         +test-results-analyzer
 - 三级标题 (###) = 二级分支
 - 四级标题 (####) = 三级分支
 
-输出文件: d:\AIproject\ai-test-project-trae\reports\test-cases-{模块名}-xmind.md
+输出文件: d:\ai-test-project\reports\test-cases-{模块名}-xmind.md
 ```
 
 ### 模板4：生成HTML测试报告
@@ -111,7 +110,7 @@ manager     +xmind-generator       +api-tester         +test-results-analyzer
 - 缺陷统计可视化
 - 可交互元素
 
-输出文件: d:\AIproject\ai-test-project-trae\reports\test-report-{模块名}-{日期}.html
+输出文件: d:\ai-test-project\reports\test-report-{模块名}-{日期}.html
 ```
 
 ---
@@ -119,12 +118,14 @@ manager     +xmind-generator       +api-tester         +test-results-analyzer
 ## 📁 项目结构
 
 ```
-ai-test-project-trae/
-├── .trae/
+ai-test-project/
+├── .cursor/
 │   ├── agents/                    # AI专家Agent (20个)
 │   │   ├── agents-orchestrator/   # 智能编排者
 │   │   ├── test-orchestrator/     # 🆕 测试编排者
-│   │   ├── test-project-manager/ # 🆕 测试项目经理
+│   │   ├── project-manager/      # 项目经理
+│   │   ├── agents-orchestrator/  # 智能体编排师
+│   │   ├── prompt-engineer/      # 提示词工程师
 │   │   ├── technical-writer/     # 技术文档工程师
 │   │   ├── code-reviewer/        # 代码审查
 │   │   ├── senior-developer/     # 高级开发
@@ -136,8 +137,9 @@ ai-test-project-trae/
 │   │
 │   └── skills/                    # 技能库
 │       ├── playwright-cli/        # UI自动化Skill
-│       ├── xmind-generator/       # 🆕 Xmind生成Skill
-│       └── allure-report-generator/# 🆕 HTML报告生成Skill
+│       ├── technical-writer/      # 用例与文档生成Skill
+│       ├── test-results-analyzer/ # 报告分析Skill
+│       └── self-improving/        # 复盘学习Skill
 │
 ├── docs/                         # 测试文档
 ├── reports/                      # 测试报告
@@ -197,13 +199,15 @@ npx allure open ./allure-report
 | Agent | 职责 | 输入 | 输出 |
 |-------|------|------|------|
 | test-orchestrator | 测试工作流编排 | 测试需求 | 进度报告 |
-| test-project-manager | 测试任务规划 | PRD文档 | 任务清单 |
+| prompt-engineer | 提示词优化 | 用户输入 | 优化提示词 |
+| project-manager | 测试任务规划 | PRD文档 | 任务清单 |
+| agents-orchestrator | 智能编排 | 任务清单 | 执行计划 |
 | technical-writer | 测试用例编写 | 需求分析 | 详细用例 |
-| xmind-generator | Xmind格式转换 | 测试用例 | Xmind.md |
 | playwright-cli | UI自动化测试 | 用例+URL | 截图+结果 |
 | api-tester | API测试 | API文档 | 测试结果 |
 | test-results-analyzer | 结果分析 | 测试数据 | 分析报告 |
-| allure-report-generator | HTML报告 | 测试数据 | HTML报告 |
+| test-results-analyzer | 报告分析 | 测试数据 | Markdown/HTML报告 |
+| self-improving-agent | 复盘学习 | 错误记录 | 学习改进清单 |
 | evidence-collector | 证据收集 | 测试过程 | 截图+日志 |
 
 ---

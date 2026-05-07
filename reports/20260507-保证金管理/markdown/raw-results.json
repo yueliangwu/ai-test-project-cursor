@@ -1,0 +1,70 @@
+[
+  {
+    "name": "运营平台",
+    "url": "https://admin-pre.nexuscube.cn",
+    "login": {
+      "attempted": true
+    },
+    "modules": [
+      {
+        "name": "配置管理",
+        "found": false
+      },
+      {
+        "name": "商家保证金",
+        "found": false
+      },
+      {
+        "name": "违规管理",
+        "found": false
+      },
+      {
+        "name": "明细查询",
+        "found": false
+      }
+    ],
+    "screenshots": [
+      "reports\\20260507-保证金管理\\screenshots\\运营平台-01-login-page.png",
+      "reports\\20260507-保证金管理\\screenshots\\运营平台-02-after-login.png"
+    ],
+    "errors": [],
+    "finalUrl": "https://admin-pre.nexuscube.cn/home",
+    "title": "平台后台"
+  },
+  {
+    "name": "商家后台",
+    "url": "https://merchant-pre.nexuscube.cn",
+    "login": {
+      "attempted": true
+    },
+    "modules": [
+      {
+        "name": "账户管理",
+        "found": false
+      },
+      {
+        "name": "保证金",
+        "found": true
+      },
+      {
+        "name": "缴纳",
+        "found": false
+      },
+      {
+        "name": "违规管理",
+        "found": false
+      },
+      {
+        "name": "明细",
+        "found": false
+      }
+    ],
+    "screenshots": [
+      "reports\\20260507-保证金管理\\screenshots\\商家后台-01-login-page.png",
+      "reports\\20260507-保证金管理\\screenshots\\商家后台-02-after-login.png"
+    ],
+    "errors": [],
+    "finalUrl": "https://merchant-pre.nexuscube.cn/#/",
+    "title": "交子立方商家后台"
+  }
+]

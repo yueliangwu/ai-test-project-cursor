@@ -1,0 +1,26 @@
+[
+  {
+    "name": "运营平台",
+    "url": "https://admin-pre.nexuscube.cn",
+    "login": {
+      "attempted": false
+    },
+    "modules": [],
+    "screenshots": [],
+    "errors": [
+      "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://admin-pre.nexuscube.cn/\", waiting until \"domcontentloaded\"\n"
+    ]
+  },
+  {
+    "name": "商家后台",
+    "url": "https://merchant-pre.nexuscube.cn",
+    "login": {
+      "attempted": false
+    },
+    "modules": [],
+    "screenshots": [],
+    "errors": [
+      "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://merchant-pre.nexuscube.cn/\", waiting until \"domcontentloaded\"\n"
+    ]
+  }
+]

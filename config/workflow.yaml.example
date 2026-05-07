@@ -1,0 +1,41 @@
+workflow:
+  name: "ai-test-project-cursor"
+  execution_policy:
+    enforce_always:
+      - "prompt-engineer-first"
+      - "pm-and-orchestrator-collaboration-second"
+      - "self-improving-feedback-loop-required"
+    stage_1:
+      owner: "prompt-engineer"
+      action: "optimize-user-prompt"
+    stage_2:
+      owners:
+        - "project-manager"
+        - "agents-orchestrator"
+      action: "plan-and-orchestrate"
+    stage_3:
+      owners: "other-agents"
+      action: "execute-by-plan"
+    stage_4:
+      owner: "self-improving-agent"
+      action: "learn-from-errors-and-update-guidance"
+  steps:
+    - role: "prompt-engineer"
+      output: "docs/{date}-{name}/optimized-prompt.md"
+    - role: "project-manager"
+      output: "test-cases/{date}-{name}/task-list.md"
+    - role: "agents-orchestrator"
+      output: "test-cases/{date}-{name}/task-list.md"
+    - role: "technical-writer"
+      output: "test-cases/{date}-{name}/test-cases-xmind.md"
+    - role: "playwright-cli"
+      output: "reports/{date}-{name}/screenshots/"
+    - role: "test-results-analyzer"
+      output:
+        - "reports/{date}-{name}/markdown/test-report.md"
+        - "reports/{date}-{name}/html/test-report.html"
+    - role: "self-improving-agent"
+      output: "reports/{date}-{name}/markdown/learning-review.md"
+
+environment:
+  default: "pre"

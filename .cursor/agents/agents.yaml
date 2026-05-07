@@ -1,0 +1,148 @@
+version: 1
+owner: project-manager
+description: Agent 与 Skill 的一对多映射关系（Cursor 项目标准）
+
+execution_policy:
+  mode: "sequential-with-collaboration"
+  mandatory_rules:
+    - "regardless-of-user-input, prompt-engineer must run first"
+    - "after prompt optimization, project-manager and agents-orchestrator must collaborate before dispatching other agents"
+    - "all errors must be captured into self-improving feedback loop"
+  stages:
+    - stage: 1
+      owner: prompt-engineer
+      required: true
+      goal: "不管用户说什么，都先优化用户输入与执行提示词"
+    - stage: 2
+      owners:
+        - project-manager
+        - agents-orchestrator
+      required: true
+      goal: "项目拆解与多Agent编排协同"
+    - stage: 3
+      owners: "other-agents"
+      goal: "按编排结果调用其他Agent执行与交付"
+    - stage: 4
+      owner: self-improving-agent
+      required: true
+      goal: "复盘错误并沉淀经验，驱动下次执行优化"
+
+agents:
+  - id: agents-orchestrator
+    role: 多Agent协同编排
+    skills:
+      - multi-agent-orchestrator
+      - workflow-optimizer
+      - project-manager
+      - test-results-analyzer
+
+  - id: project-manager
+    role: 项目结构与任务拆解
+    skills:
+      - project-manager
+      - technical-writer
+      - jira-workflow-steward
+
+  - id: project-shepherd
+    role: 进度跟踪与跨角色协调
+    skills:
+      - project-shepherd
+      - workflow-optimizer
+
+  - id: technical-writer
+    role: 用例与报告文档产出
+    skills:
+      - technical-writer
+      - test-results-analyzer
+
+  - id: api-tester
+    role: API测试执行
+    skills:
+      - api-tester
+      - evidence-collector
+
+  - id: accessibility-auditor
+    role: 无障碍测试
+    skills:
+      - accessibility-auditor
+      - evidence-collector
+
+  - id: embedded-qa-engineer
+    role: 嵌入式质量验证
+    skills:
+      - embedded-qa-engineer
+      - reality-checker
+
+  - id: performance-benchmarker
+    role: 性能压测与指标分析
+    skills:
+      - performance-benchmarker
+      - test-results-analyzer
+
+  - id: evidence-collector
+    role: 证据与截图采集
+    skills:
+      - evidence-collector
+      - playwright-cli
+
+  - id: test-results-analyzer
+    role: 测试结果归档与分析
+    skills:
+      - test-results-analyzer
+      - technical-writer
+
+  - id: reality-checker
+    role: 最终验收与风险兜底
+    skills:
+      - reality-checker
+      - tool-evaluator
+
+  - id: code-reviewer
+    role: 代码质量审查
+    skills:
+      - code-reviewer
+      - senior-developer
+
+  - id: senior-developer
+    role: 高复杂度实现支持
+    skills:
+      - senior-developer
+      - devops-automator
+
+  - id: workflow-optimizer
+    role: 流程优化
+    skills:
+      - workflow-optimizer
+      - tool-evaluator
+      - self-improving
+
+  - id: data-engineer
+    role: 数据处理与治理
+    skills:
+      - data-engineer
+      - tool-evaluator
+
+  - id: jira-workflow-steward
+    role: 任务流转与状态管理
+    skills:
+      - jira-workflow-steward
+      - project-manager
+
+  - id: devops-automator
+    role: 自动化与环境能力
+    skills:
+      - devops-automator
+      - tool-evaluator
+
+  - id: prompt-engineer
+    role: 提示词优化与规范治理
+    skills:
+      - prompt-engineer
+      - technical-writer
+      - find-skills
+
+  - id: self-improving-agent
+    role: 自我反思与持续改进
+    skills:
+      - self-improving
+      - workflow-optimizer

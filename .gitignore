@@ -12,12 +12,12 @@ node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-package-lock.json
 
 # Playwright
 test-results/
 playwright-report/
 playwright/.cache/
+.playwright-cli/
 
 # 测试截图和报告（可以保留）
 # reports/

@@ -1,0 +1,16 @@
+---
+description: AI测试项目的强制对话规则与执行边界
+alwaysApply: true
+---
+
+# 项目强制规则
+
+1. 任何用户输入都必须先按 `prompt-engineer` 的职责做提示词优化理解。
+2. 优化后的提示词再交给 `project-manager` 与 `agents-orchestrator` 协同拆解、编排。
+3. 只有在编排完成后，才调用其他 Agent 执行具体工作。
+4. 测试工作流程保持为：需求分析 -> 测试用例 -> 测试执行 -> 报告输出。
+5. 对话规则不是测试工作流程的一部分，不能混入测试流程图。
+6. 出现过的错误必须记录到 `PROMPT-HISTORY.md`，并进入 `self-improving-agent` 复盘。
+7. 禁止生成“看起来像真实测试报告”的占位报告；真实报告必须来自真实执行证据。
+
+Rule tags: prompt-engineer-first, pm-orchestrator-second, self-improving-required, no-placeholder-report

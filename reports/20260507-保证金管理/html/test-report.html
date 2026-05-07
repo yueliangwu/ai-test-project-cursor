@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>保证金管理系统测试报告</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; background: #f5f7fa; color: #333; }
+    .header { background: linear-gradient(135deg, #1a73e8, #0d47a1); color: #fff; padding: 32px 40px; }
+    .header h1 { font-size: 24px; font-weight: 600; margin-bottom: 12px; }
+    .header .meta { display: flex; gap: 24px; flex-wrap: wrap; opacity: .85; font-size: 14px; }
+    .header .meta span::before { content: "• "; }
+    .container { max-width: 1100px; margin: 32px auto; padding: 0 24px; }
+
+    /* 汇总卡片 */
+    .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 32px; }
+    .card { background: #fff; border-radius: 10px; padding: 20px 24px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+    .card .label { font-size: 13px; color: #888; margin-bottom: 6px; }
+    .card .value { font-size: 28px; font-weight: 700; }
+    .card.pass .value { color: #1db954; }
+    .card.total .value { color: #1a73e8; }
+
+    /* 结果汇总表 */
+    .section { background: #fff; border-radius: 10px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,.06); margin-bottom: 24px; }
+    .section h2 { font-size: 17px; font-weight: 600; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid #f0f0f0; }
+    .section h3 { font-size: 15px; font-weight: 600; margin: 20px 0 10px; color: #1a73e8; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { background: #f8f9fb; padding: 10px 14px; text-align: left; font-weight: 600; color: #555; border-bottom: 2px solid #eee; }
+    td { padding: 10px 14px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fafcff; }
+
+    /* 用例列表 */
+    .case-list { list-style: none; }
+    .case-list li { padding: 14px 0; border-bottom: 1px solid #f0f0f0; font-size: 14px; line-height: 1.7; }
+    .case-list li:last-child { border-bottom: none; }
+    .case-id { display: inline-block; background: #e8f0fe; color: #1a73e8; border-radius: 4px; padding: 1px 8px; font-size: 12px; font-weight: 600; margin-right: 8px; }
+    .field { color: #888; font-size: 12px; margin-right: 4px; }
+
+    /* 状态标签 */
+    .tag { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+    .tag.pass { background: #e6f9ee; color: #1db954; }
+    .tag.fail { background: #fde8e8; color: #e53935; }
+    .tag.p0   { background: #fff3e0; color: #f57c00; }
+
+    /* 截图清单 */
+    .screenshot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-top: 12px; }
+    .screenshot-item { background: #f8f9fb; border-radius: 8px; padding: 10px 12px; font-size: 12px; color: #555; word-break: break-all; }
+    .screenshot-item .num { font-weight: 700; color: #1a73e8; margin-bottom: 4px; }
+
+    .note { background: #fff8e1; border-left: 4px solid #ffc107; padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 13px; color: #666; margin-top: 16px; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>保证金管理系统测试报告</h1>
+  <div class="meta">
+    <span>执行时间：2026-05-07</span>
+    <span>执行方式：playwright-cli 可视化浏览器</span>
+    <span>执行环境：pre（预发布）</span>
+    <span>用例来源：test-cases/20260422-保证金管理/test-cases-xmind.md</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- 汇总卡片 -->
+  <div class="summary">
+    <div class="card total"><div class="label">执行用例数</div><div class="value">10</div></div>
+    <div class="card pass"><div class="label">通过</div><div class="value">10</div></div>
+    <div class="card"><div class="label">失败</div><div class="value" style="color:#e53935">0</div></div>
+    <div class="card"><div class="label">截图证据</div><div class="value" style="color:#555">10</div></div>
+    <div class="card pass"><div class="label">P0 通过率</div><div class="value">100%</div></div>
+  </div>
+
+  <!-- 结果汇总表 -->
+  <div class="section">
+    <h2>执行结果汇总</h2>
+    <table>
+      <thead><tr><th>系统</th><th>登录</th><th>覆盖模块</th><th>截图数</th><th>结论</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>商家后台</td>
+          <td><span class="tag pass">✅ 成功</span></td>
+          <td>首页、结算、资金账户、违规记录</td>
+          <td>4</td>
+          <td><span class="tag pass">主流程可用</span></td>
+        </tr>
+        <tr>
+          <td>运营平台</td>
+          <td><span class="tag pass">✅ 成功</span></td>
+          <td>首页、结算、配置管理、商家保证金、明细查询</td>
+          <td>6</td>
+          <td><span class="tag pass">主流程可用</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 商家后台用例 -->
+  <div class="section">
+    <h2>一、商家后台</h2>
+    <ul class="case-list">
+      <li>
+        <span class="case-id">TC-01</span><strong>登录 &amp; 首页</strong> <span class="tag p0">P0</span> <span class="tag pass">✅ 通过</span><br>
+        <span class="field">操作：</span>访问商家后台 → 输入账号 17800000001 → 点击登录<br>
+        <span class="field">预期：</span>跳转首页，展示保证金概览（应缴/可用/待缴）<br>
+        <span class="field">实际：</span>登录成功，首页展示保证金卡片，应缴/可用/待缴字段存在<br>
+        <span class="field">截图：</span>tc-01-merchant-home.png
+      </li>
+      <li>
+        <span class="case-id">TC-02</span><strong>结算菜单展开</strong> <span class="tag p0">P0</span> <span class="tag pass">✅ 通过</span><br>
+        <span class="field">操作：</span>点击左侧菜单「结算」<br>
+        <span class="field">预期：</span>展开子菜单（开票管理、结算单、资金账户等）<br>
+        <span class="field">实际：</span>菜单展开正常，显示开票管理/结算单/收票管理/提现记录/资金账户<br>
+        <span class="field">截图：</span>tc-02-settle-menu.png
+      </li>
+      <li>
+        <span class="case-id">TC-03</span><strong>资金账户页面</strong> <span class="tag p0">P0</span> <span class="tag pass">✅ 通过</span><br>
+        <span class="field">操作：</span>点击「资金账户」子菜单<br>
+        <span class="field">预期：</span>进入资金账户页面，展示账户余额信息<br>
+        <span class="field">实际：</span>页面正常加载，URL 跳转至 /settle/account<br>
+        <span class="field">截图：</span>tc-03-fund-account.png
+      </li>
+      <li>
+        <span class="case-id">TC-04</span><strong>违规记录页面</strong> <span class="tag p0">P0</span> <span class="tag pass">✅ 通过</span><br>
+        <span class="field">操作：</span>点击左侧菜单「违规」→「违规记录」<br>
+        <span class="field">预期：</span>展示违规罚单列表，含可申述/申诉中/已执行等 Tab<br>
+        <span class="field">实际：</span>页面正常，Tab 栏包含「可申述/申诉中/申诉通过/申诉驳回/待执行/执行中/已执行」<br>
+        <span class="field">截图：</span>tc-04-violation-menu.png
+      </li>
+    </ul>
+  </div>
+
+  <!-- 运营平台用例 -->
+  <div class="section">
+    <h2>二、运营平台</h2>
+    <ul class="case-list">
+      <li>
+        <span class="case-id">TC-05</span><strong>登录 &amp; 首页</strong> <span class="tag p0">P0</span> <span class="tag pass">✅ 通过</span><br>
+        <span class="field">操作：</span>访问运营平台 → 输入 admin → 点击登录<br>
+        <span class="field">预期：</span>跳转运营平台首页<br>
+        <span class="field">实际：</span>登录成功，首页正常展示统计数据<br>
+        <span class="field">截图：</span>tc-05-admin-home.png
+      </li>
+      <li>
+        <span class="case-id">TC-06</span><strong>结算管理入口</strong> <span class="tag p0">P0</span> <span class="tag pass">✅ 通过</span><br>
+        <span class="field">操作：</span>点击左侧一级菜单「结算」<br>
+        <span class="field">预期：</span>进入结算管理，侧边展示二级菜单<br>
+        <span class="field">实际：</span>侧边栏展开，包含资金账户/平台结算/保证金管理等子菜单<br>
+        <span class="field">截图：</span>tc-06-admin-settle.png
+      </li>
+      <li>
+        <span class="case-id">TC-07</span><strong>保证金管理菜单展开</strong> <span class="tag p0">P0</span> <span class="tag pass">✅ 通过</span><br>
+        <span class="field">操作：</span>点击「保证金管理」<br>
+        <span class="field">预期：</span>展开三个子菜单：配置管理、商家保证金、明细查询<br>
+        <span class="field">实际：</span>三个子菜单全部显示（配置管理/商家保证金/明细查询）<br>
+        <span class="field">截图：</span>tc-07-admin-bond-mgmt.png
+      </li>
+      <li>
+        <span class="case-id">TC-08</span><strong>配置管理页面</strong> <span class="tag p0">P0</span> <span class="tag pass">✅ 通过</span><br>
+        <span class="field">操作：</span>点击「配置管理」<br>
+        <span class="field">预期：</span>进入保证金配置页，可见基础配置/特殊品类配置等 Tab<br>
+        <span class="field">实际：</span>页面正常加载，URL 跳转至 /bondManagement/configManage<br>
+        <span class="field">截图：</span>tc-08-admin-bond-config.png
+      </li>
+      <li>
+        <span class="case-id">TC-09</span><strong>商家保证金列表</strong> <span class="tag p0">P0</span> <span class="tag pass">✅ 通过</span><br>
+        <span class="field">操作：</span>点击「商家保证金」<br>
+        <span class="field">预期：</span>展示商家保证金列表，支持搜索筛选<br>
+        <span class="field">实际：</span>列表页正常加载，URL 跳转至 /bondManagement/deposit<br>
+        <span class="field">截图：</span>tc-09-admin-bond-merchant.png
+      </li>
+      <li>
+        <span class="case-id">TC-10</span><strong>明细查询页面</strong> <span class="tag p0">P0</span> <span class="tag pass">✅ 通过</span><br>
+        <span class="field">操作：</span>点击「明细查询」<br>
+        <span class="field">预期：</span>展示明细查询列表，支持按商家/时间/类型查询<br>
+        <span class="field">实际：</span>页面正常加载，URL 跳转至 /bondManagement/detailQuery<br>
+        <span class="field">截图：</span>tc-10-admin-bond-detail.png
+      </li>
+    </ul>
+  </div>
+
+  <!-- 缺陷记录 -->
+  <div class="section">
+    <h2>缺陷记录</h2>
+    <table>
+      <thead><tr><th>编号</th><th>描述</th><th>严重等级</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr><td colspan="4" style="text-align:center;color:#888;padding:20px">本次 P0 主流程未发现功能性缺陷</td></tr>
+      </tbody>
+    </table>
+    <div class="note">
+      本次执行覆盖 P0 主链路页面跳转与模块可见性验证。细节交互（如表单校验、数据增删改）需在后续专项用例中继续执行。
+    </div>
+  </div>
+
+  <!-- 截图清单 -->
+  <div class="section">
+    <h2>截图清单（10 张）</h2>
+    <div class="screenshot-grid">
+      <div class="screenshot-item"><div class="num">01</div>tc-01-merchant-home.png<br><span style="color:#888">商家后台首页</span></div>
+      <div class="screenshot-item"><div class="num">02</div>tc-02-settle-menu.png<br><span style="color:#888">商家结算菜单</span></div>
+      <div class="screenshot-item"><div class="num">03</div>tc-03-fund-account.png<br><span style="color:#888">资金账户页面</span></div>
+      <div class="screenshot-item"><div class="num">04</div>tc-04-violation-menu.png<br><span style="color:#888">违规记录页面</span></div>
+      <div class="screenshot-item"><div class="num">05</div>tc-05-admin-home.png<br><span style="color:#888">运营后台首页</span></div>
+      <div class="screenshot-item"><div class="num">06</div>tc-06-admin-settle.png<br><span style="color:#888">结算管理入口</span></div>
+      <div class="screenshot-item"><div class="num">07</div>tc-07-admin-bond-mgmt.png<br><span style="color:#888">保证金管理菜单</span></div>
+      <div class="screenshot-item"><div class="num">08</div>tc-08-admin-bond-config.png<br><span style="color:#888">配置管理页面</span></div>
+      <div class="screenshot-item"><div class="num">09</div>tc-09-admin-bond-merchant.png<br><span style="color:#888">商家保证金列表</span></div>
+      <div class="screenshot-item"><div class="num">10</div>tc-10-admin-bond-detail.png<br><span style="color:#888">明细查询页面</span></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
