@@ -3,7 +3,7 @@
 ## 📋 项目概述
 
 AI测试项目是基于AI专家库的软件测试工作平台，覆盖测试全生命周期。
-- **项目路径**: `d:\AIproject\ai-test-project\`
+- **项目路径**: `d:\AIproject\ai-test-project-trae\`
 - **测试环境**: 预发布环境(pre)
 - **测试工具**: Playwright CLI + Chrome DevTools MCP
 
@@ -60,7 +60,7 @@ manager     +xmind-generator       +api-tester         +test-results-analyzer
 4. 每个关键操作后截图保存
 5. 记录测试结果和发现的问题
 
-截图保存路径: d:\AIproject\ai-test-project\reports\
+截图保存路径: d:\AIproject\ai-test-project-trae\reports\
 截图命名规范: {模块名}-{功能点}-{序号}.png
 ```
 
@@ -85,7 +85,7 @@ manager     +xmind-generator       +api-tester         +test-results-analyzer
 - 三级标题 (###) = 二级分支
 - 四级标题 (####) = 三级分支
 
-输出文件: d:\AIproject\ai-test-project\reports\test-cases-{模块名}-xmind.md
+输出文件: d:\AIproject\ai-test-project-trae\reports\test-cases-{模块名}-xmind.md
 ```
 
 ### 模板4：生成HTML测试报告
@@ -111,7 +111,7 @@ manager     +xmind-generator       +api-tester         +test-results-analyzer
 - 缺陷统计可视化
 - 可交互元素
 
-输出文件: d:\AIproject\ai-test-project\reports\test-report-{模块名}-{日期}.html
+输出文件: d:\AIproject\ai-test-project-trae\reports\test-report-{模块名}-{日期}.html
 ```
 
 ---
@@ -119,7 +119,7 @@ manager     +xmind-generator       +api-tester         +test-results-analyzer
 ## 📁 项目结构
 
 ```
-ai-test-project/
+ai-test-project-trae/
 ├── .trae/
 │   ├── agents/                    # AI专家Agent (20个)
 │   │   ├── agents-orchestrator/   # 智能编排者

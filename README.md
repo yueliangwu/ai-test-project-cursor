@@ -1,4 +1,4 @@
-# AI Test Project - AI智能软件测试平台
+# AI Test Project Trae - AI智能软件测试平台
 
 基于AI专家库的软件测试工作平台，覆盖测试全生命周期：需求分析 → 测试用例生成(Xmind) → 测试执行(Playwright CLI) → 测试报告生成(HTML)。
 
@@ -7,7 +7,7 @@
 ## 📁 项目结构
 
 ```
-ai-test-project/
+ai-test-project-trae/
 ├── .trae/
 │   ├── agents/                      # AI专家Agent (18个)
 │   │   ├── agents-orchestrator/     # 智能编排者
@@ -218,7 +218,7 @@ HTML报告可直接用浏览器打开，包含：
 
 ```bash
 # 克隆项目后
-cd ai-test-project
+cd ai-test-project-trae
 
 # 安装Node.js依赖（Playwright CLI需要）
 npm install
